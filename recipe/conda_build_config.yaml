@@ -13,3 +13,8 @@ c_stdlib:
 c_stdlib_version:
   - "2.17"   # [linux]
   - "11.0"   # [osx]
+# SpiceQL is C++20. Under C++20 clang 18 reports module support, so the macOS 27 SDK
+# math.h leaves INFINITY and NAN to float.h, which clang 18's float.h does not provide.
+# The 26.5 SDK math.h defines them itself.
+CONDA_BUILD_SYSROOT:
+  - /Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk   # [osx]

@@ -42,8 +42,7 @@ requirements:
     - patch     # [unix]
 
   host:
-    # Pinned to the ASP 3.8.0 set (pins_3.8.0.yaml). fmt goes here, not in build:
-    # with it in build, its include dir breaks the libc++ math.h lookup on macOS.
+    # Pinned to the ASP 3.8.0 set (pins_3.8.0.yaml). fmt is a host library.
     - fmt 12.1.0
     - setuptools
     - cpp-filesystem
