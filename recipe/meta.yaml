@@ -26,7 +26,7 @@ source:
     sha256: 1ca35dc6898f36711219d92c9d0763ff187af9b9d1ae9385377322b45dfb3f4e
 
 build:
-  number: 0
+  number: 1
   string: ngt3.8.0_{{ target_platform | replace("-", "_") }}_{{ PKG_BUILDNUM }}
   skip: true  # [win]
 
@@ -51,9 +51,10 @@ requirements:
     - highfive 3.3.0
     - cspice 67
     - hdf5 1.14.6
-    - openssl >=3.5,<4
+    - openssl 3.6.*
     - python
-    - libcurl >=8.14.1,<9
+    # The 3.8.0 set has libcurl 8.23 (zstd 1.5). A newer one makes isis unsolvable.
+    - libcurl 8.23.*
   run:
     - python
     - cspice
